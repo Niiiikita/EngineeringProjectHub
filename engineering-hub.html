@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Engineering Project Hub</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: #10151d;
+            color: #e5eaf2;
+            font: 15px system-ui
+        }
+
+        header {
+            padding: 24px 5%;
+            border-bottom: 1px solid #303b4b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        small,
+        .muted {
+            color: #9baac0
+        }
+
+        main {
+            max-width: 1250px;
+            margin: auto;
+            padding: 28px;
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 24px
+        }
+
+        section,
+        aside {
+            background: #19212d;
+            border: 1px solid #303b4b;
+            border-radius: 12px;
+            padding: 20px
+        }
+
+        h1,
+        h2,
+        h3 {
+            margin: 0 0 14px
+        }
+
+        h1 {
+            font-size: 25px
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+            color: inherit;
+            background: #222e3e;
+            border: 1px solid #41516a;
+            border-radius: 7px;
+            padding: 10px
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        button:hover {
+            background: #34465d
+        }
+
+        button.primary {
+            background: #176c80;
+            border-color: #2994a6
+        }
+
+        input,
+        textarea,
+        select {
+            max-width: 100%
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 110px;
+            resize: vertical
+        }
+
+        label {
+            display: block;
+            margin: 12px 0 6px
+        }
+
+        .stage {
+            display: block;
+            width: 100%;
+            text-align: left;
+            margin: 6px 0;
+            background: transparent;
+            border-color: transparent
+        }
+
+        .stage.active {
+            background: #263c50;
+            border-color: #4c819d
+        }
+
+        .done {
+            color: #72d6a5
+        }
+
+        .bar {
+            height: 8px;
+            background: #344052;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 12px 0
+        }
+
+        .bar i {
+            display: block;
+            height: 100%;
+            background: #63cbb5
+        }
+
+        .row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center
+        }
+
+        .entry {
+            border-top: 1px solid #394658;
+            padding: 16px 0;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere
+        }
+
+        .entry img {
+            max-width: 100%;
+            max-height: 420px;
+            display: block;
+            margin-top: 12px;
+            border-radius: 8px
+        }
+
+        a {
+            color: #8ed6ff
+        }
+
+        footer {
+            padding: 20px;
+            text-align: center;
+            color: #9baac0
+        }
+
+        @media(max-width:760px) {
+            main {
+                grid-template-columns: 1fr;
+                padding: 12px
+            }
+
+            header {
+                padding: 16px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="root">Загрузка React… Для первого запуска необходимо подключение к интернету.</div>
+    <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+    <script>
+        const h = React.createElement, { useState } = React; 
+        const names = ['Организация проекта', 'Формирование концепции', 'Утверждение технического задания', 'Проектирование архитектуры', 'Разработка электрической схемы', 'Физическое прототипирование', 'Разработка ПО', 'Проектирование PCB', 'Проектирование корпуса', 'Закупка и производство', 'Сборка', 'Испытания и калибровка', 'Итоговая документация']; 
+        const descriptions = ['Согласовать дорожную карту и организовать ведение проекта.', 'Определить назначение, характеристики, бюджет и ограничения.', 'Зафиксировать требования и критерии готовности.', 'Выбрать топологию, управление и аппаратные защиты.', 'Выполнить расчёты, подбор компонентов и симуляцию.', 'Проверить отдельные узлы на реальных компонентах.', 'Разработать прошивку и интерфейс, если предусмотрены.', 'Развести плату, выполнить проверки и подготовить файлы производства.', 'Разработать компоновку, охлаждение и 3D-модель.', 'Сформировать BOM и заказать компоненты, плату и корпус.', 'Выполнить монтаж и первоначальный запуск.', 'Проверить точность, стабильность, нагрев, пульсации и защиты.', 'Собрать схемы, чертежи, код, инструкции и результаты испытаний.'];
+        const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2);
+        function make(name) { 
+            return { 
+                id: uid(), name, stages: names.map((name, i) => ({ name, description: descriptions[i], status: 'todo', entries: [] })) } 
+            } 
+
+            let first = make('Лабораторный блок питания'); 
+            first.stages[0].status = 'doing'; 
+            first.stages[0].entries.push({ id: uid(), type: 'Решение', text: '13.12.2026: план из 13 этапов согласован. Перед этапом №1 создаётся журнал проекта на React. Закупка для прототипирования и финальной сборки разделена.', date: '2026-12-13T00:00:00' }); 
+            const key = 'engineering-hub-v1'; 
+            
+            function load() { 
+                try { return JSON.parse(localStorage.getItem(key)) || [first] } catch { return [first] } 
+            } 
+
+            function App() {
+                const [projects, setProjects] = useState(load), [pid, setPid] = useState(() => projects[0].id), [idx, setIdx] = useState(0), [note, setNote] = useState(''), [type, setType] = useState('Решение'), [url, setUrl] = useState(''), [photo, setPhoto] = useState(''), [error, setError] = useState(''); 
+                const p = projects.find(x => x.id === pid) || projects[0], s = p.stages[idx], count = p.stages.filter(x => x.status === 'done').length; 
+                
+                function save(next) { 
+                    try { 
+                        localStorage.setItem(key, JSON.stringify(next)); 
+                        setProjects(next); 
+                        setError(''); 
+                        return true 
+                    } 
+                    catch (e) { 
+                        setError('Не удалось сохранить данные: возможно, заполнено хранилище браузера. Экспортируйте резервную копию и уменьшите размер фотографий.'); 
+                        return false 
+                    } 
+                } 
+                
+                function update(fn) {
+                    return save(projects.map(x => x.id === p.id ? { ...x, stages: x.stages.map((y, i) => i === idx ? fn(y) : y) } : x)) 
+                } 
+                
+                function reset() { 
+                    setNote(''); setUrl(''); setPhoto('') 
+                } 
+                
+                function add() { 
+                    if (!note.trim() && !photo && !url.trim()) return; 
+                    if (url && !/^https?:\/\//i.test(url)) { 
+                        setError('Ссылка должна начинаться с http:// или https://'); 
+                        return 
+                    } 
+                    if (update(y => ({ ...y, entries: [...y.entries, { id: uid(), type, text: note, url, photo, date: new Date().toISOString() }] }))) reset() } 
+                    
+                    function exportData() { 
+                        let a = document.createElement('a'); 
+                        a.href = URL.createObjectURL(new Blob([JSON.stringify(projects, null, 2)], { type: 'application/json' })); a.download = 'engineering-projects.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000) } async function importData(e) { try { let v = JSON.parse(await e.target.files[0].text()); if (!Array.isArray(v) || !v.length || !v.every(x => typeof x.id === 'string' && typeof x.name === 'string' && Array.isArray(x.stages) && x.stages.length === 13 && x.stages.every(y => typeof y.name === 'string' && typeof y.description === 'string' && ['todo', 'doing', 'done'].includes(y.status) && Array.isArray(y.entries) && y.entries.every(z => typeof z.id === 'string' && typeof z.text === 'string' && typeof z.type === 'string' && typeof z.date === 'string' && (!z.url || /^https?:\/\//i.test(z.url)) && (!z.photo || /^data:image\/(png|jpeg|webp);base64,/.test(z.photo)))))) throw Error(); if (confirm('Заменить текущую библиотеку импортированной?') && save(v)) { setPid(v[0].id); setIdx(0); reset() } } catch { setError('Некорректный файл резервной копии.') } e.target.value = '' } const btn = (t, f, cls) => h('button', { onClick: f, className: cls }, t); return h(React.Fragment, null, h('header', null, h('div', null, h('small', null, 'ENGINEERING / PROJECT LIBRARY'), h('h1', null, 'Engineering Project Hub')), h('div', { className: 'row' }, btn('Экспорт JSON', exportData), btn('Импорт JSON', () => document.getElementById('import').click()), h('input', { id: 'import', type: 'file', accept: '.json', hidden: true, onChange: importData }))), h('main', null, h('aside', null, h('small', null, 'БИБЛИОТЕКА ПРОЕКТОВ'), h('label', null, 'Активный проект'), h('select', { value: p.id, onChange: e => { setPid(e.target.value); setIdx(0); reset() } }, projects.map(x => h('option', { key: x.id, value: x.id }, x.name))), h('p', null, btn('+ Новый проект', () => { let n = prompt('Название проекта'); if (n && n.trim()) { let x = make(n.trim()); if (save([...projects, x])) { setPid(x.id); setIdx(0); reset() } } })), h('h2', null, count + ' / ' + p.stages.length), h('small', null, 'Этапов завершено · ' + Math.round(count / p.stages.length * 100) + '%'), h('div', { className: 'bar' }, h('i', { style: { width: count / p.stages.length * 100 + '%' } })), p.stages.map((x, i) => h('button', { key: i, className: 'stage ' + (i === idx ? 'active' : ''), onClick: () => { setIdx(i); reset() } }, h('span', { className: x.status === 'done' ? 'done' : '' }, x.status === 'done' ? '✓ ' : x.status === 'doing' ? '◉ ' : '○ '), String(i).padStart(2, '0') + ' · ' + x.name))), h('section', null, h('small', null, p.name + ' / ЭТАП ' + String(idx).padStart(2, '0')), h('h2', null, s.name), h('p', { className: 'muted' }, s.description), h('label', null, 'Статус этапа'), h('select', { value: s.status, onChange: e => { let v = e.target.value; if (v === 'done' && !s.entries.length) { setError('Добавьте подтверждение выполнения перед завершением этапа.'); return } update(y => ({ ...y, status: v })) } }, h('option', { value: 'todo' }, 'Не начат'), h('option', { value: 'doing' }, 'В процессе'), h('option', { value: 'done' }, 'Завершён')), h('hr', { style: { border: '0', borderTop: '1px solid #394658', margin: '24px 0' } }), h('h3', null, 'Инженерный журнал'), s.entries.length === 0 ? h('p', { className: 'muted' }, 'Пока нет записей.') : null, s.entries.map(z => h('div', { className: 'entry', key: z.id }, h('div', { className: 'row' }, h('strong', null, z.type), h('small', null, new Date(z.date).toLocaleString('ru-RU')), btn('Удалить', () => { if (confirm('Удалить запись?')) update(y => ({ ...y, entries: y.entries.filter(a => a.id !== z.id), status: y.entries.length === 1 && y.status === 'done' ? 'doing' : y.status })) })), h('p', null, z.text), z.url ? h('a', { href: z.url, target: '_blank', rel: 'noopener noreferrer' }, z.url) : null, z.photo ? h('img', { src: z.photo, alt: 'Подтверждение этапа' }) : null)), h('h3', null, 'Новая запись'), h('select', { value: type, onChange: e => setType(e.target.value) }, ['Решение', 'Мысль / рассуждение', 'Расчёт', 'Эксперимент', 'Фотография', 'Схема / чертёж', 'Результат проверки'].map(t => h('option', { key: t }, t))), h('label', null, 'Описание'), h('textarea', { value: note, onChange: e => setNote(e.target.value), placeholder: 'Что сделано, почему, какие результаты получены…' }), h('label', null, 'Ссылка на источник или файл'), h('input', { value: url, onChange: e => setUrl(e.target.value), placeholder: 'https://…', style: { width: '100%' } }), h('label', null, 'Фотография (PNG, JPEG, WebP; до 2 МБ)'), h('input', { key: photo ? 'loaded' : 'empty', type: 'file', accept: 'image/png,image/jpeg,image/webp', onChange: e => { let f = e.target.files[0]; if (!f) return; if (f.size > 2 * 1024 * 1024) { setError('Файл превышает 2 МБ'); return } let r = new FileReader(); r.onload = () => setPhoto(r.result); r.readAsDataURL(f) } }), photo ? h('p', null, h('img', { src: photo, style: { maxWidth: 180, maxHeight: 120 }, alt: 'Предпросмотр' }), btn('Убрать фото', () => setPhoto(''))) : null, h('p', null, btn('Сохранить запись', add, 'primary')), error ? h('p', { role: 'alert', style: { color: '#ffb49f' } }, error) : null)), h('footer', null, 'Локальное хранилище браузера · Регулярно экспортируйте резервную копию.')) } ReactDOM.createRoot(document.getElementById('root')).render(h(App));</script>
+</body>
+
+</html>
